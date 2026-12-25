@@ -88,13 +88,14 @@ function cy_db(): PDO
             }
         }
         $pdo = new PDO($dsn, CY_DB_USER, CY_DB_PASS, $options);
+        cy_ensure_schema($pdo);
     } catch (PDOException $e) {
         $msg = $e->getMessage();
         // Friendly message for API calls vs HTML pages
         if (cy_is_api_request()) {
             cy_json_error(
                 'DB_CONNECTION_FAILED',
-                'Could not connect to MySQL database "' . CY_DB_NAME . '". Ensure MySQL is running in XAMPP and database/schema.sql has been imported. Details: ' . $msg,
+                'Could not connect to MySQL database "' . CY_DB_NAME . '". Ensure MySQL is running and credentials are valid. Details: ' . $msg,
                 500
             );
         }
@@ -103,10 +104,42 @@ function cy_db(): PDO
     return $pdo;
 }
 
+/** Auto-create tables from database/schema.sql if the target database is empty. */
+function cy_ensure_schema(PDO $pdo): void
+{
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+    $hasUsers = $pdo->query("SHOW TABLES LIKE 'users'")->fetchColumn();
+    if ($hasUsers !== false) {
+        return;
+    }
+    $schemaFile = dirname(__DIR__) . '/database/schema.sql';
+    if (!is_file($schemaFile)) {
+        return;
+    }
+    $sql = file_get_contents($schemaFile);
+    if ($sql === false) {
+        return;
+    }
+    $sql = (string)preg_replace('/CREATE DATABASE.*?;|USE\s+`choose_yourself`;/is', '', $sql);
+    $pdo->exec($sql);
+}
+
 function cy_is_api_request(): bool
 {
     $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
     return strpos($script, '/api/') !== false;
+}
+
+if (PHP_SAPI !== 'cli' && cy_is_api_request()) {
+    set_exception_handler(static function (Throwable $e): void {
+        if (!headers_sent()) {
+            cy_json_error('INTERNAL_ERROR', 'Server error: ' . $e->getMessage(), 500);
+        }
+    });
 }
 
 function cy_set_api_headers(): void
