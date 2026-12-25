@@ -4,9 +4,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/domain.php';
 
-// Harden PHP session cookies for local/dev compatibility
+// Harden PHP session cookies for local/dev and reverse-proxy (Render) compatibility
 if (session_status() === PHP_SESSION_NONE) {
-    $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $forwardedProto = strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $forwardedProto === 'https';
     session_set_cookie_params([
         'lifetime' => 60 * 60 * 24 * 14, // 14 days
         'path' => '/',
@@ -71,11 +72,22 @@ function cy_db(): PDO
         CY_DB_CHARSET
     );
     try {
-        $pdo = new PDO($dsn, CY_DB_USER, CY_DB_PASS, [
+        $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        ];
+        // Enable TLS automatically for remote MySQL hosts (e.g. Aiven) or when CY_DB_SSL=1
+        $isLocalHost = in_array(strtolower(CY_DB_HOST), ['127.0.0.1', 'localhost', '::1'], true);
+        if (!$isLocalHost || getenv('CY_DB_SSL') === '1') {
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+            $sslCa = getenv('CY_DB_SSL_CA');
+            if ($sslCa && is_file($sslCa)) {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+                $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+            }
+        }
+        $pdo = new PDO($dsn, CY_DB_USER, CY_DB_PASS, $options);
     } catch (PDOException $e) {
         $msg = $e->getMessage();
         // Friendly message for API calls vs HTML pages
