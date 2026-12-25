@@ -10,10 +10,17 @@ require_once __DIR__ . '/includes/layout_start.php';
 <!-- Page 1: Full-Viewport Hero + Dual CTAs + 3 Fanned Showcase Cards -->
 <section class="landing-hero" aria-label="Choose Yourself showcase">
   <div class="landing-hero__top">
+    <div class="landing-pill">
+      <span class="landing-pill__dot" aria-hidden="true"></span>
+      <span>Personal momentum &amp; streak ledger</span>
+    </div>
     <h1 class="landing-hero__title">
       Your life. <span class="text-primary">Your choices.</span><br />
       Build streaks that last.
     </h1>
+    <p class="landing-hero__sub">
+      Choose Yourself helps you turn anything you choose — fitness, reading, gaming, coding, or hobbies — into clear daily habits, streaks, and XP.
+    </p>
 
     <div class="landing-hero__ctas">
       <a href="<?= cy_e(cy_url('signup.php')) ?>" class="cta-umber">

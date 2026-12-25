@@ -72,7 +72,7 @@ window.CYApp = (function ($) {
   }
 
   function getThemePref() {
-    return localStorage.getItem('cy_theme') || (window.CY_USER && window.CY_USER.theme) || 'system';
+    return localStorage.getItem('cy_theme') || (window.CY_USER && window.CY_USER.theme) || 'dark';
   }
 
   function applyTheme(pref) {

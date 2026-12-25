@@ -9,7 +9,7 @@ $cyUser = $cyUser ?? cy_current_user();
 $csrfToken = cy_csrf_token();
 ?>
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,7 @@ $csrfToken = cy_csrf_token();
     window.CY_USER = <?= $cyUser ? json_encode($cyUser, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : 'null' ?>;
     (function () {
       try {
-        var pref = localStorage.getItem('cy_theme') || (window.CY_USER && window.CY_USER.theme) || 'system';
+        var pref = localStorage.getItem('cy_theme') || (window.CY_USER && window.CY_USER.theme) || 'dark';
         var isDark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', isDark);
         document.documentElement.classList.toggle('light', !isDark);
