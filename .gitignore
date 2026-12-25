@@ -1,0 +1,5 @@
+local-stack/
+**/node_modules/
+**/.nuxt/
+**/.output/
+.env

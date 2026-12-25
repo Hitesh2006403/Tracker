@@ -1,0 +1,15 @@
+# Choose Yourself — Apache Security & Defaults
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Block direct web access to database SQL and internal include files
+  RewriteRule ^database/ - [F,L]
+  RewriteRule ^includes/ - [F,L]
+  RewriteRule ^test_e2e\.php$ - [F,L]
+</IfModule>
+
+<FilesMatch "\.(sql|log|env|ini|md)$">
+  Require all denied
+</FilesMatch>
