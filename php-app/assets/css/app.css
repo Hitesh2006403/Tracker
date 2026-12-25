@@ -1,144 +1,144 @@
 /* =====================================================================
-   CHOOSE YOURSELF — CHARCOAL + VIBRANT ORANGE DESIGN SYSTEM
-   Pure CSS (zero build step) matching the classic dark/orange UI
-   Palette: #0B0B0D · #141417 · #FF6B2C · #FFFFFF
+   CHOOSE YOURSELF — CYBER PURPLE / VIOLET DESIGN SYSTEM
+   Pure CSS (zero build step)
+   Palette: #0B0914 · #141122 · #8B5CF6 · #F8FAFC
    ===================================================================== */
 
 :root,
 html.light {
   color-scheme: light;
 
-  --cy-bg-rgb: 248 248 250;
+  --cy-bg-rgb: 248 247 255;
   --cy-surface-rgb: 255 255 255;
   --cy-panel-rgb: 255 255 255;
-  --cy-panel-2-rgb: 240 240 244;
-  --cy-line-rgb: 228 228 231;
-  --cy-line-strong-rgb: 240 90 31;
-  --cy-primary-rgb: 240 90 31;
+  --cy-panel-2-rgb: 241 238 255;
+  --cy-line-rgb: 226 221 245;
+  --cy-line-strong-rgb: 124 58 237;
+  --cy-primary-rgb: 124 58 237;
   --cy-on-primary-rgb: 255 255 255;
-  --cy-cyan-rgb: 255 107 44;
-  --cy-ice-rgb: 240 90 31;
-  --cy-ink-rgb: 17 17 19;
-  --cy-muted-rgb: 82 82 91;
-  --cy-dim-rgb: 113 113 122;
+  --cy-cyan-rgb: 168 85 247;
+  --cy-ice-rgb: 124 58 237;
+  --cy-ink-rgb: 15 13 26;
+  --cy-muted-rgb: 76 70 102;
+  --cy-dim-rgb: 118 111 148;
   --cy-success-rgb: 34 197 94;
   --cy-warning-rgb: 245 158 11;
   --cy-danger-rgb: 239 68 68;
 
-  --cyber-bg: #f8f8fa;
-  --cyber-bg-2: #f1f1f5;
+  --cyber-bg: #f8f7ff;
+  --cyber-bg-2: #f1eeff;
   --cyber-panel: #ffffff;
-  --cyber-panel-2: #f0f0f4;
-  --cyber-ink: #111113;
-  --cyber-muted: #52525b;
-  --cyber-muted-dim: #71717a;
-  --cyber-primary: #f05a1f;
-  --cyber-primary-deep: #d9480f;
+  --cyber-panel-2: #f1eeff;
+  --cyber-ink: #0f0d1a;
+  --cyber-muted: #4c4666;
+  --cyber-muted-dim: #766f94;
+  --cyber-primary: #7c3aed;
+  --cyber-primary-deep: #6d28d9;
   --cyber-on-primary: #ffffff;
-  --cyber-cyan: #ff6b2c;
-  --cyber-ice: #f05a1f;
+  --cyber-cyan: #a855f7;
+  --cyber-ice: #7c3aed;
 
   --cyber-success: #16a34a;
   --cyber-warning: #d97706;
   --cyber-danger: #dc2626;
 
-  --cyber-line: #e4e4e7;
-  --cyber-line-soft: #f0f0f3;
-  --cyber-line-strong: rgba(240, 90, 31, 0.45);
-  --cyber-glass: rgba(248, 248, 250, 0.88);
-  --cyber-glass-deep: rgba(248, 248, 250, 0.96);
+  --cyber-line: #e2ddf5;
+  --cyber-line-soft: #eeebfa;
+  --cyber-line-strong: rgba(124, 58, 237, 0.45);
+  --cyber-glass: rgba(248, 247, 255, 0.88);
+  --cyber-glass-deep: rgba(248, 247, 255, 0.96);
 
   --cyber-radius: 16px;
   --cyber-radius-sm: 10px;
-  --cyber-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 26px -16px rgba(0, 0, 0, 0.12);
-  --cyber-shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.06);
-  --cyber-glow: 0 8px 24px -10px rgba(240, 90, 31, 0.28);
-  --cyber-glow-blue: 0 10px 24px -8px rgba(240, 90, 31, 0.32);
+  --cyber-shadow: 0 1px 2px rgba(15, 13, 26, 0.05), 0 12px 26px -16px rgba(124, 58, 237, 0.14);
+  --cyber-shadow-soft: 0 2px 6px rgba(15, 13, 26, 0.06);
+  --cyber-glow: 0 8px 24px -10px rgba(124, 58, 237, 0.3);
+  --cyber-glow-blue: 0 10px 24px -8px rgba(124, 58, 237, 0.34);
 
   --cyber-secondary-bg: #ffffff;
-  --cyber-secondary-hover: #f0f0f4;
-  --cyber-secondary-text: #111113;
+  --cyber-secondary-hover: #f1eeff;
+  --cyber-secondary-text: #0f0d1a;
   --cyber-danger-bg: rgba(220, 38, 38, 0.1);
   --cyber-danger-text: #b91c1c;
-  --cyber-tile-bg: #f4f4f6;
-  --cyber-track-bg: #e4e4e7;
+  --cyber-tile-bg: #f4f2fc;
+  --cyber-track-bg: #e2ddf5;
   --cyber-menu-bg: #ffffff;
-  --cyber-backdrop: rgba(17, 17, 19, 0.56);
-  --cyber-scrollbar: #d4d4d8;
-  --cyber-scrollbar-hover: #a1a1aa;
+  --cyber-backdrop: rgba(15, 13, 26, 0.56);
+  --cyber-scrollbar: #d0c8eb;
+  --cyber-scrollbar-hover: #a799d4;
 
   --cyber-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --cyber-font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --cyber-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  --streak-bg: rgba(240, 90, 31, 0.12);
-  --streak-border: rgba(240, 90, 31, 0.35);
-  --streak-color: #f05a1f;
+  --streak-bg: rgba(124, 58, 237, 0.12);
+  --streak-border: rgba(124, 58, 237, 0.35);
+  --streak-color: #7c3aed;
 }
 
 html.dark {
   color-scheme: dark;
 
-  --cy-bg-rgb: 11 11 13;
-  --cy-surface-rgb: 20 20 23;
-  --cy-panel-rgb: 20 20 23;
-  --cy-panel-2-rgb: 28 28 33;
-  --cy-line-rgb: 38 38 44;
-  --cy-line-strong-rgb: 255 107 44;
-  --cy-primary-rgb: 255 107 44;
+  --cy-bg-rgb: 11 9 20;
+  --cy-surface-rgb: 20 17 34;
+  --cy-panel-rgb: 20 17 34;
+  --cy-panel-2-rgb: 31 26 51;
+  --cy-line-rgb: 46 39 74;
+  --cy-line-strong-rgb: 139 92 246;
+  --cy-primary-rgb: 139 92 246;
   --cy-on-primary-rgb: 255 255 255;
-  --cy-cyan-rgb: 255 138 80;
-  --cy-ice-rgb: 255 255 255;
-  --cy-ink-rgb: 255 255 255;
-  --cy-muted-rgb: 161 161 170;
-  --cy-dim-rgb: 113 113 122;
+  --cy-cyan-rgb: 192 132 252;
+  --cy-ice-rgb: 248 250 252;
+  --cy-ink-rgb: 248 250 252;
+  --cy-muted-rgb: 166 161 194;
+  --cy-dim-rgb: 116 110 148;
   --cy-success-rgb: 74 222 128;
-  --cy-warning-rgb: 251 146 60;
+  --cy-warning-rgb: 251 191 36;
   --cy-danger-rgb: 248 113 113;
 
-  --cyber-bg: #0b0b0d;
-  --cyber-bg-2: #111114;
-  --cyber-panel: #141417;
-  --cyber-panel-2: #1c1c21;
-  --cyber-ink: #ffffff;
-  --cyber-muted: #a1a1aa;
-  --cyber-muted-dim: #71717a;
-  --cyber-primary: #ff6b2c;
-  --cyber-primary-deep: #ff5510;
+  --cyber-bg: #0b0914;
+  --cyber-bg-2: #100d1c;
+  --cyber-panel: #141122;
+  --cyber-panel-2: #1f1a33;
+  --cyber-ink: #f8fafc;
+  --cyber-muted: #a6a1c2;
+  --cyber-muted-dim: #746e94;
+  --cyber-primary: #8b5cf6;
+  --cyber-primary-deep: #7c3aed;
   --cyber-on-primary: #ffffff;
-  --cyber-cyan: #ff8a50;
-  --cyber-ice: #ffffff;
+  --cyber-cyan: #c084fc;
+  --cyber-ice: #f8fafc;
 
   --cyber-success: #4ade80;
-  --cyber-warning: #fb923c;
+  --cyber-warning: #fbbf24;
   --cyber-danger: #f87171;
 
-  --cyber-line: rgba(255, 255, 255, 0.09);
-  --cyber-line-soft: rgba(255, 255, 255, 0.05);
-  --cyber-line-strong: rgba(255, 107, 44, 0.5);
-  --cyber-glass: rgba(11, 11, 13, 0.85);
-  --cyber-glass-deep: rgba(11, 11, 13, 0.96);
+  --cyber-line: rgba(167, 139, 250, 0.16);
+  --cyber-line-soft: rgba(167, 139, 250, 0.08);
+  --cyber-line-strong: rgba(139, 92, 246, 0.55);
+  --cyber-glass: rgba(11, 9, 20, 0.85);
+  --cyber-glass-deep: rgba(11, 9, 20, 0.96);
 
-  --cyber-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.82);
+  --cyber-shadow: 0 1px 0 rgba(192, 132, 252, 0.06) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.85);
   --cyber-shadow-soft: 0 8px 20px -12px rgba(0, 0, 0, 0.72);
-  --cyber-glow: 0 0 28px -8px rgba(255, 107, 44, 0.35);
-  --cyber-glow-blue: 0 10px 26px -8px rgba(255, 107, 44, 0.35);
+  --cyber-glow: 0 0 28px -6px rgba(139, 92, 246, 0.42);
+  --cyber-glow-blue: 0 10px 26px -8px rgba(139, 92, 246, 0.42);
 
-  --cyber-secondary-bg: #1c1c21;
-  --cyber-secondary-hover: #27272e;
-  --cyber-secondary-text: #ffffff;
+  --cyber-secondary-bg: #1f1a33;
+  --cyber-secondary-hover: #2a2345;
+  --cyber-secondary-text: #f8fafc;
   --cyber-danger-bg: rgba(248, 113, 113, 0.14);
   --cyber-danger-text: #fca5a5;
-  --cyber-tile-bg: #18181c;
-  --cyber-track-bg: #25252b;
-  --cyber-menu-bg: #18181c;
-  --cyber-backdrop: rgba(5, 5, 7, 0.82);
-  --cyber-scrollbar: #2c2c34;
-  --cyber-scrollbar-hover: #3f3f4a;
+  --cyber-tile-bg: #181429;
+  --cyber-track-bg: #2a2345;
+  --cyber-menu-bg: #181429;
+  --cyber-backdrop: rgba(6, 5, 12, 0.84);
+  --cyber-scrollbar: #2e274a;
+  --cyber-scrollbar-hover: #463b70;
 
-  --streak-bg: rgba(255, 107, 44, 0.16);
-  --streak-border: rgba(255, 107, 44, 0.42);
-  --streak-color: #ff6b2c;
+  --streak-bg: rgba(139, 92, 246, 0.18);
+  --streak-border: rgba(167, 139, 250, 0.45);
+  --streak-color: #c084fc;
 }
 
 /* ---------- Reset & Base ---------- */
@@ -181,7 +181,7 @@ fieldset {
 }
 
 ::selection {
-  background: rgba(255, 107, 44, 0.32);
+  background: rgba(139, 92, 246, 0.34);
   color: var(--cyber-ink);
 }
 
@@ -641,10 +641,10 @@ svg {
 }
 
 html.dark .hero-studio-card {
-  border-color: rgba(255, 255, 255, 0.09);
-  background: radial-gradient(circle at 88% 12%, rgba(255, 107, 44, 0.16), transparent 45%),
-              linear-gradient(140deg, #111114 0%, #141417 60%, #1c1c21 100%);
-  color: #ffffff;
+  border-color: rgba(167, 139, 250, 0.18);
+  background: radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.22), transparent 45%),
+              linear-gradient(140deg, #100d1c 0%, #141122 60%, #1f1a33 100%);
+  color: #f8fafc;
   box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.82);
 }
 
@@ -655,8 +655,8 @@ html.dark .hero-studio-card {
 }
 
 html.dark .hero-studio-subcard {
-  background: #0b0b0d;
-  border-color: rgba(255, 255, 255, 0.09);
+  background: #0b0914;
+  border-color: rgba(167, 139, 250, 0.16);
 }
 
 /* ---------- Buttons ---------- */
@@ -760,7 +760,7 @@ html.dark .hero-studio-subcard {
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
-html.dark .cyber-input { background: #0f0f12; }
+html.dark .cyber-input { background: #0e0c18; }
 .cyber-input::placeholder { color: var(--cyber-muted-dim); }
 .cyber-input:hover { border-color: var(--cyber-line-strong); }
 .cyber-input:focus {
@@ -905,18 +905,18 @@ html.dark .cyber-chip--danger {
   border: 1px solid var(--cyber-line);
   background-color: var(--cyber-panel);
   background-image:
-    radial-gradient(620px 360px at 86% 6%, rgba(255, 107, 44, 0.2), transparent 68%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    radial-gradient(620px 360px at 86% 6%, rgba(139, 92, 246, 0.24), transparent 68%),
+    linear-gradient(to right, rgba(167, 139, 250, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.04) 1px, transparent 1px);
   background-size: 100% 100%, 42px 42px, 42px 42px;
   overflow: hidden;
 }
 
 html.light .landing-hero {
   background-image:
-    radial-gradient(620px 360px at 86% 6%, rgba(240, 90, 31, 0.12), transparent 68%),
-    linear-gradient(to right, rgba(17, 17, 19, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 19, 0.035) 1px, transparent 1px);
+    radial-gradient(620px 360px at 86% 6%, rgba(124, 58, 237, 0.14), transparent 68%),
+    linear-gradient(to right, rgba(15, 13, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 13, 26, 0.035) 1px, transparent 1px);
 }
 
 @media (min-width: 1024px) {
@@ -1377,9 +1377,9 @@ html.light .landing-pill {
 }
 
 html.dark .player-avatar {
-  border-color: rgba(255, 107, 44, 0.45);
-  background: #1c1c21;
-  color: #ffffff;
+  border-color: rgba(139, 92, 246, 0.45);
+  background: #1f1a33;
+  color: #f8fafc;
 }
 
 .player-avatar__level {
